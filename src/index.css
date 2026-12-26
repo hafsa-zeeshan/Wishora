@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Nafees", "Segoe UI", sans-serif;
+
+  --color-night-950: #06081a;
+  --color-night-900: #0a0e29;
+  --color-night-850: #10153a;
+  --color-night-800: #181f4d;
+  --color-violet-deep: #2c1e52;
+  --color-violet-glow: #6d43a8;
+  --color-aurora-teal: #49d3b8;
+  --color-aurora-violet: #9e75ff;
+  --color-gold-300: #ffe399;
+  --color-gold-400: #f5c451;
+  --color-gold-500: #dda22e;
+  --color-coral-300: #ffac99;
+  --color-coral-400: #f27d6b;
+  --color-coral-500: #dd5d4c;
+  --color-ivory: #f7f3e9;
+  --color-starlight: #c3c8e6;
+}
+
+@layer base {
+  html {
+    background-color: #06081a;
+    color: #f7f3e9;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #f5c451;
+    outline-offset: 3px;
+  }
+}
+
+.font-urdu-safe {
+  font-family: var(--font-sans), var(--font-urdu);
+}
+
+.font-display-urdu-safe {
+  font-family: var(--font-display), var(--font-urdu);
+}
+
+/* Aurora sky animations */
+@keyframes auroraDriftOne {
+  0%, 100% {
+    transform: translate3d(-4%, 0, 0) skewX(-8deg) scaleY(1);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate3d(5%, -3%, 0) skewX(6deg) scaleY(1.12);
+    opacity: 0.85;
+  }
+}
+
+@keyframes auroraDriftTwo {
+  0%, 100% {
+    transform: translate3d(4%, 0, 0) skewX(10deg) scaleY(1.06);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(-5%, 2.5%, 0) skewX(-6deg) scaleY(0.95);
+    opacity: 0.78;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-30deg) scaleX(0.2);
+  }
+  4% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-30deg) scaleX(1);
+  }
+  18% {
+    opacity: 0;
+    transform: translate3d(-320px, 185px, 0) rotate(-30deg) scaleX(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-320px, 185px, 0) rotate(-30deg) scaleX(0.35);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatLantern {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes charBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes waveArm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes earWiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes tailWag {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.aurora-ribbon-1 {
+  animation: auroraDriftOne 16s ease-in-out infinite;
+}
+
+.aurora-ribbon-2 {
+  animation: auroraDriftTwo 21s ease-in-out infinite;
+}
+
+.star-twinkle {
+  animation: twinkle var(--twinkle-duration, 3.6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.shooting-star {
+  animation: shootingStar var(--shoot-duration, 9s) ease-out infinite;
+  animation-delay: var(--shoot-delay, 2s);
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-lantern {
+  animation: floatLantern var(--lantern-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--lantern-delay, 0s);
+}
+
+.animate-char-bob {
+  animation: charBounce var(--char-duration, 3.8s) ease-in-out infinite;
+  animation-delay: var(--char-delay, 0s);
+}
+
+.animate-wave-arm {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: waveArm 2.4s ease-in-out infinite;
+}
+
+.animate-ear-wiggle {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: earWiggle 3.2s ease-in-out infinite;
+}
+
+.animate-tail-wag {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: tailWag 2.8s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 3.5s ease-in-out infinite;
+}
+
+.animate-modal-rise {
+  animation: modalRise 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aurora-ribbon-1,
+  .aurora-ribbon-2,
+  .star-twinkle,
+  .shooting-star,
+  .animate-float-gentle,
+  .animate-lantern,
+  .animate-char-bob,
+  .animate-wave-arm,
+  .animate-ear-wiggle,
+  .animate-tail-wag,
+  .animate-glow-pulse,
+  .animate-modal-rise {
+    animation: none !important;
+  }
+}
+
+/* Mobile lightweight animations */
+@media (max-width: 640px) {
+  .desktop-only-star {
+    display: none;
+  }
+  .shooting-star {
+    display: none;
+  }
+}

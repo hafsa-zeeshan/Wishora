@@ -1,0 +1,6 @@
+{
+  "name": "Aurora New Year",
+  "description": "A magical New Year 2027 wishing website with aurora skies, live countdown, surprise gift boxes, fortune lanterns, a 5-question quiz, and shareable wish cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
